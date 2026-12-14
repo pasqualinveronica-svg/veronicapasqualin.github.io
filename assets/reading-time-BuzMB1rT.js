@@ -1,0 +1,1 @@
+function e(e){let t=e.trim().split(/\s+/).filter(Boolean).length;return Math.max(1,Math.round(t/200))}export{e as t};

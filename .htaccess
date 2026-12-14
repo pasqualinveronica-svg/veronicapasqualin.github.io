@@ -1,0 +1,42 @@
+# veronicapasqualin.com - static site
+Options -Indexes
+DirectorySlash Off
+ErrorDocument 404 /404.html
+AddType "text/x-script; charset=utf-8" .data
+AddDefaultCharset utf-8
+
+RewriteEngine On
+
+# HTTPS and no www
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteCond %{HTTP_HOST} ^(?:www\.)?(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+
+# Old and removed pages (same redirects as the previous site)
+RewriteRule ^team-notes(/.*)?$ /diario [R=301,L]
+RewriteRule ^en/team-notes(/.*)?$ /en/diary [R=301,L]
+RewriteRule ^team-in-action\.html$ /team-demo [R=301,L]
+RewriteRule ^ai-marketing-team\.html$ /casi-studio/ai-marketing-team [R=301,L]
+RewriteRule ^diario/(agente-ai-bozze-email-senza-invio|agenti-ai-azioni-pre-approvate-ridurre-spesa)/?$ /diario [R=301,L]
+RewriteRule ^en/diary/(ai-agent-email-drafts-never-sends|ai-agents-pre-approved-actions-reduce-spend)/?$ /en/diary [R=301,L]
+RewriteRule ^casi-studio/audit-google-ads-agenti-ai/?$ /diario/audit-google-ads-agenti-ai [R=301,L]
+RewriteRule ^en/case-studies/google-ads-audit-ai-agents/?$ /en/diary/google-ads-audit-ai-agents [R=301,L]
+
+# Trailing slash -> no slash (canonical URLs have none)
+RewriteCond %{REQUEST_URI} !^/$
+RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+# Clean URLs: /diario -> /diario/index.html
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{REQUEST_FILENAME}/index.html -f
+RewriteRule ^(.+)$ /$1/index.html [L]
+
+<IfModule mod_headers.c>
+  <FilesMatch "^.+-[A-Za-z0-9_-]{8}\.(js|css)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(html|data)$">
+    Header set Cache-Control "public, max-age=300"
+  </FilesMatch>
+</IfModule>

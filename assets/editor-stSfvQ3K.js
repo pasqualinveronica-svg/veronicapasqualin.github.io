@@ -1,0 +1,1 @@
+import{D as e}from"./utils-DKUHaP9I.js";import{t}from"./pocketbase-client-B7oW0KCY.js";function n(n=`/login`){let{record:r}=t.authStore;if(!t.authStore.isValid||!r)throw e(n);return r}function r(){return{user:n(`/accedi?next=/scrivi`)}}r.hydrate=!0;export{r as t};

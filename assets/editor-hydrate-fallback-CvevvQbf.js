@@ -1,0 +1,1 @@
+import{s as e}from"./components-84lObcAj.js";import{t}from"./jsx-runtime-DsDUoChv.js";var n=t(),r=e(function(){return(0,n.jsx)(`main`,{className:`site-wrap t-muted min-h-[60vh] py-20 text-center`,children:`Caricamento editor…`})});export{r as HydrateFallback};

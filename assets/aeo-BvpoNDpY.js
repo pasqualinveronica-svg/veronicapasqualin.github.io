@@ -1,0 +1,1 @@
+function e(e){return{"@type":`SpeakableSpecification`,cssSelector:e}}function t(e){return e.trim().split(/\s+/).filter(Boolean).length}function n(e){return e.map(e=>({"@type":`DefinedTerm`,name:e}))}export{e as n,t as r,n as t};

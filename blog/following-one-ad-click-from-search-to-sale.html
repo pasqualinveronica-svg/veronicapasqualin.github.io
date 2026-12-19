@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/consent.js"></script>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Following one ad click from search to sale: gclid, Clarity and HubSpot | Veronica Pasqualin</title>
+  <meta name="description" content="How I followed single paid clicks from Google Ads through Microsoft Clarity to HubSpot using the gclid, and the three things that were quietly broken: duplicated UTMs, missing click tags and a CRM that only sees converters." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://veronicapasqualin.github.io/blog/following-one-ad-click-from-search-to-sale.html">
+  <link rel="alternate" type="text/markdown" href="following-one-ad-click-from-search-to-sale.md" title="Markdown version" />
+  <link rel="alternate" hreflang="it" href="https://veronicapasqualin.github.io/blog/it/seguire-un-click-su-un-annuncio-dalla-ricerca-alla-vendita.html" />
+  <link rel="alternate" hreflang="en" href="https://veronicapasqualin.github.io/blog/following-one-ad-click-from-search-to-sale.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Following one ad click from search to sale: gclid, Clarity and HubSpot" />
+  <meta property="og:description" content="How I followed single paid clicks from Google Ads through Microsoft Clarity to HubSpot using the gclid, and the three things that were quietly broken: duplicated UTMs, missing click tags and a CRM that only sees converters." />
+  <meta property="og:url" content="https://veronicapasqualin.github.io/blog/following-one-ad-click-from-search-to-sale.html">
+  <meta property="og:image" content="https://veronicapasqualin.github.io/images/blog/gclid-2.png" />
+  <meta property="article:published_time" content="2026-12-17" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Following one ad click from search to sale: gclid, Clarity and HubSpot" />
+  <meta name="twitter:description" content="How I followed single paid clicks from Google Ads through Microsoft Clarity to HubSpot using the gclid, and the three things that were quietly broken: duplicated UTMs, missing click tags and a CRM that only sees converters." />
+  <meta name="twitter:image" content="https://veronicapasqualin.github.io/images/blog/gclid-2.png" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://veronicapasqualin.github.io/blog/following-one-ad-click-from-search-to-sale.html#article",
+      "headline": "Following one ad click from search to sale: gclid, Clarity and HubSpot",
+      "description": "How I followed single paid clicks from Google Ads through Microsoft Clarity to HubSpot using the gclid, and the three things that were quietly broken: duplicated UTMs, missing click tags and a CRM that only sees converters.",
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-19",
+      "image": "https://veronicapasqualin.github.io/images/blog/gclid-2.png",
+      "inLanguage": "en",
+      "author": {
+        "@id": "https://veronicapasqualin.github.io/#person"
+      },
+      "publisher": {
+        "@id": "https://veronicapasqualin.github.io/#person"
+      },
+      "mainEntityOfPage": "https://veronicapasqualin.github.io/blog/following-one-ad-click-from-search-to-sale.html",
+      "about": [
+        "Google Ads tracking",
+        "gclid",
+        "Microsoft Clarity",
+        "HubSpot",
+        "Offline conversions"
+      ],
+      "keywords": "gclid, Google Ads, Microsoft Clarity, HubSpot, UTM parameters, offline conversions, B2B PPC",
+      "creditText": "Written from Veronica Pasqualin's own material by Luca Romano, an AI agent on her team, then edited and published by Veronica Pasqualin"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://veronicapasqualin.github.io/#person",
+      "name": "Veronica Pasqualin",
+      "url": "https://veronicapasqualin.github.io/",
+      "jobTitle": "International Digital Marketing Manager",
+      "sameAs": [
+        "https://www.linkedin.com/in/veronica-pasqualin/",
+        "https://github.com/veronicapasqualin"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://veronicapasqualin.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Diary of a Digital Marketing Engineer",
+          "item": "https://veronicapasqualin.github.io/diary-of-a-digital-marketing-engineer.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Following one ad click from search to sale: gclid, Clarity and HubSpot",
+          "item": "https://veronicapasqualin.github.io/blog/following-one-ad-click-from-search-to-sale.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a gclid?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The gclid (Google Click Identifier) is a code Google Ads adds to the landing page URL when someone clicks an ad and auto-tagging is on. Each click gets its own gclid, which links that visit to the campaign, ad group, keyword and ad. You can store it with a lead and later tell Google Ads which clicks turned into customers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the gclid the same as UTM parameters?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. UTM parameters are labels you write yourself, and every click on the same ad carries the same ones. The gclid is created by Google for each single click. UTMs are useful for reporting in analytics and the CRM; the gclid is what Google Ads needs to match an offline sale back to the exact click."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are gbraid and wbraid?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They are click identifiers Google Ads uses for some iOS traffic, where Apple limits tracking of individual users. They support conversion measurement at an aggregated level instead of per click. Treat them like a gclid: capture them on your site and store them with the lead, otherwise those paid visits look like organic ones."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why isn't my CRM saving the Google Click ID?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The most common causes are auto-tagging switched off, a redirect or form that drops URL parameters, the CRM tracking code not running before the form is sent (often because cookies were declined), or the lead arriving through a channel with no click at all, such as an imported list or a phone call. Check a recent paid click end to end before blaming the CRM."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I use offline conversion import or enhanced conversions for leads?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Offline conversion import matches uploads to the gclid, so it needs the click ID saved with each lead. Enhanced conversions for leads matches on hashed email or phone number collected by the form, so it can still work when the gclid is missing. The two can run side by side: if you capture both, keep the gclid anyway, because it is also what links a lead to its session recordings."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long can I wait before uploading an offline conversion?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Google Ads accepts offline conversions for clicks up to 90 days old, and the conversion action's click-through window must be long enough to include them. With long B2B sales cycles, upload qualified leads as soon as they qualify and deals as soon as they are created, rather than waiting for the contract to be signed."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="stylesheet" href="../style.css">
+<style>
+nav.crumbs,nav.toc{position:static;display:block;backdrop-filter:none;z-index:auto}nav.crumbs{font-size:.9rem;color:var(--muted);margin:-24px 0 32px;padding:0;background:none;border:0}.crumbs a{color:var(--muted)}
+.byline{font-size:.95rem!important;margin:0 0 20px}
+.tldr{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:16px;padding:16px 20px;color:var(--muted);line-height:1.8}.tldr b{color:var(--text);margin-right:6px}
+nav.toc{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px 20px;margin-top:40px;color:var(--text)}.toc ol{margin:8px 0 0;columns:2;gap:24px}.toc li{line-height:1.9}
+@media(max-width:768px){.toc ol{columns:1}}
+.faq{margin-top:20px;border-top:1px solid var(--border)}.faq details{border-bottom:1px solid var(--border)}.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 4px;font-size:1.1rem;font-weight:600;color:var(--text)}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";color:var(--accent);font-size:1.5rem;line-height:1;flex:none;transition:transform .2s}.faq details[open] summary::after{transform:rotate(45deg)}.faq summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}.faq details p{margin:0 4px 18px}
+@media(prefers-reduced-motion:reduce){.faq summary::after{transition:none}}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:24px 0}.share-label{font-weight:600;color:var(--text);margin-right:4px}
+.sh{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:0;padding:0;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s}.sh:hover{transform:translateY(-2px);box-shadow:0 4px 10px rgba(0,0,0,.3)}.sh:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.sh-li{background:#0A66C2}.sh-x{background:#000;border:1px solid rgba(255,255,255,.35)}.sh-wa{background:#25D366}.sh-em{background:#6B7280}.sh-cp{background:var(--accent)}
+.copy-wrap{position:relative;display:inline-flex}.tip{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:4px 10px;font-size:.8rem;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}.tip.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.sh,.tip{transition:none}.sh:hover{transform:none}}
+.talk{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:24px 22px;margin:40px 0 0}.talk h2{margin-top:0}.talk .project-link{display:inline-flex;align-items:center;gap:8px}
+
+.agent-byline{display:flex;gap:14px;align-items:center;margin:0 0 22px;padding:14px 16px;background:var(--card);border:1px solid var(--border);border-radius:16px}
+.agent-byline img{width:48px;height:48px;border-radius:50%;flex:none;object-fit:cover}
+.agent-byline .who{font-size:.92rem;line-height:1.55;color:var(--muted)}
+.agent-byline .who b{color:var(--text);display:block;font-size:1rem}
+.agent-byline .who .role{color:var(--accent);font-weight:600}
+.note-list{list-style:none;padding:0;margin:28px 0 0;display:flex;flex-direction:column;gap:18px}
+.note-list li{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:20px 22px}
+.note-list time{display:block;font-size:.85rem;color:var(--muted);margin-bottom:6px}
+.note-list a{font-size:1.1rem;font-weight:600}
+.note-list p{margin:8px 0 0;font-size:.95rem!important;line-height:1.7!important}
+.note-list .sig{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:.85rem;color:var(--muted)}
+.note-list .sig img{width:26px;height:26px;border-radius:50%}
+</style>
+<style>figure{margin:22px 0}figure img{max-width:100%;height:auto;border:1px solid var(--border);border-radius:12px}figcaption{color:var(--muted);font-size:.9rem;font-style:italic;margin-top:6px}table{border-collapse:collapse;width:100%;font-size:.95rem}td,th{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}th{background:var(--card)}pre{background:var(--card);border:1px solid var(--border);padding:14px;border-radius:12px;overflow:auto;font-size:.82rem;line-height:1.5}.check{list-style:none;padding-left:0}<style>.agent-byline{display:flex;gap:14px;align-items:center;margin:0 0 22px;padding:14px 16px;background:var(--card);border:1px solid var(--border);border-radius:16px}.agent-byline img{width:48px;height:48px;border-radius:50%;flex:none;object-fit:cover}.agent-byline .who{font-size:.92rem;line-height:1.55;color:var(--muted)}.agent-byline .who b{color:var(--text);display:block;font-size:1rem}.agent-byline .who b+.role,.agent-byline .who .role{color:var(--accent);font-weight:600}.agent-byline .who b:last-of-type{display:inline;font-size:inherit}</style>
+</head>
+
+<body class="dark">
+
+<main class="playbook-page">
+
+  <a href="../diary-of-a-digital-marketing-engineer.html" class="back-link">← Back to the diary</a>
+  <nav aria-label="Breadcrumb" class="crumbs"><a href="../index.html">Home</a> › <a href="../diary-of-a-digital-marketing-engineer.html">Diary of a Digital Marketing Engineer</a> › <span>Following one ad click from search to sale</span></nav>
+<header>
+  <p class="playbook-label">PPC · Tracking · Analytics</p>
+  <h1>Following one ad click from search to sale: gclid, Clarity and HubSpot</h1>
+    <p class="tldr"><b>TL;DR</b>With only a dozen paid clicks a week, averages say little, so I followed single clicks instead. I used the gclid to join Google Ads, Microsoft Clarity and HubSpot, and found duplicated UTMs, a Clarity tag worth adding and a CRM that only ever sees people who convert.</p>
+</header>
+<div class="agent-byline">
+ <img src="../images/team/luca-romano.jpg" alt="Portrait generated for Luca Romano, the analytics manager" width="48" height="48">
+ <span class="who"><b>Veronica Pasqualin</b><span class="role">International Digital Marketing Manager</span> · the material here is mine. Written up by <b>Luca Romano</b>, the analytics manager (an AI agent on my team), then edited and published by me · <time datetime="2026-12-17">17 December 2026</time> · 6 min read</span>
+</div>
+<div class="share" role="group" aria-label="Share this article">
+ <span class="share-label">Share this article</span>
+ <a class="sh sh-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fveronicapasqualin.github.io%2Fblog%2Ffollowing-one-ad-click-from-search-to-sale.html" target="_blank" rel="noopener" aria-label="Share on LinkedIn" title="Share on LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" ><path fill="#fff" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452z"/></svg></a>
+ <a class="sh sh-x" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fveronicapasqualin.github.io%2Fblog%2Ffollowing-one-ad-click-from-search-to-sale.html&amp;text=Following%20one%20ad%20click%20from%20search%20to%20sale%3A%20gclid%2C%20Clarity%20and%20HubSpot" target="_blank" rel="noopener" aria-label="Share on X" title="Share on X"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" ><path fill="#fff" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
+ <a class="sh sh-wa" href="https://wa.me/?text=Following%20one%20ad%20click%20from%20search%20to%20sale%3A%20gclid%2C%20Clarity%20and%20HubSpot%20https%3A%2F%2Fveronicapasqualin.github.io%2Fblog%2Ffollowing-one-ad-click-from-search-to-sale.html" target="_blank" rel="noopener" aria-label="Share on WhatsApp" title="Share on WhatsApp"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" ><path fill="#fff" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+ <a class="sh sh-em" href="mailto:?subject=Following%20one%20ad%20click%20from%20search%20to%20sale%3A%20gclid%2C%20Clarity%20and%20HubSpot&amp;body=https%3A%2F%2Fveronicapasqualin.github.io%2Fblog%2Ffollowing-one-ad-click-from-search-to-sale.html" target="_blank" rel="noopener" aria-label="Share by email" title="Share by email"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" ><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></g></svg></a>
+ <span class="copy-wrap"><button type="button" class="sh sh-cp copy-link" data-url="https://veronicapasqualin.github.io/blog/following-one-ad-click-from-search-to-sale.html" aria-label="Copy link" title="Copy link"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" ><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></g></svg></button><span class="tip" role="status" aria-live="polite"></span></span>
+</div>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ol>
+<li><a href="#what">What is the gclid, and where does it travel?</a></li><li><a href="#utm">Step 1: why do UTMs end up twice, and how do I check?</a></li><li><a href="#clarity">Step 2: how do I tag every paid session in Clarity with its click ID?</a></li><li><a href="#offline">Step 3: how does the click ID get back to Google Ads?</a></li><li><a href="#learned">What did I learn?</a></li><li><a href="#faq">FAQ</a></li></ol></nav>
+
+<div class="amt-sec">
+<p>When a B2B site gets a dozen paid clicks a week, averages lie: one visitor moves the scroll depth by 20 points. So I stopped asking "how is the campaign doing?" and started asking a smaller question: <b>what did this one person, who clicked this one ad, actually do?</b></p>
+<p>Answering it meant joining up three tools that each held part of the story. Google Ads knew the search and the keyword, Microsoft Clarity knew what happened on the page, and HubSpot knew whether a lead or a deal followed. The thread that ties them together is a single parameter Google adds to every ad click: the <b>gclid</b>.</p>
+<p>This is how I set it up in one morning, with an AI assistant doing most of the clicking, and the three things that were quietly broken along the way.</p>
+
+<h2 id="what">What is the gclid, and where does it travel?</h2>
+<p>The gclid (Google Click Identifier) is a unique ID that Google Ads adds to the landing page URL on every click when auto-tagging is on. It looks like <code>?gclid=Cj0KCQiA...</code> and identifies one click: its campaign, ad group, keyword, ad and time. Every tool that sees the landing URL can keep it, so it becomes a shared key across the journey.</p>
+<table><tr><th>Stage</th><th>Tool</th><th>What the gclid unlocks</th></tr>
+<tr><td>Click</td><td>Google Ads</td><td>Campaign, ad group, keyword, match type, cost</td></tr>
+<tr><td>Visit</td><td>Microsoft Clarity</td><td>Pages, scroll depth, active time, the session recording</td></tr>
+<tr><td>Lead</td><td>HubSpot</td><td>The contact record, its original source and keyword</td></tr>
+<tr><td>Deal</td><td>HubSpot</td><td>Deal stage and value, if the deal is linked to the contact</td></tr>
+<tr><td>Feedback</td><td>Google Ads</td><td>Offline conversions, so bidding learns from real customers</td></tr></table>
+<p>One thing the gclid can't give you is the exact search query. Google doesn't pass the search term in the URL, so the finest level you can join on is the keyword and its match type. With an exact-match keyword that is close enough; with phrase match you only know the query by group and day, from the search terms report.</p>
+<p>What about gbraid and wbraid? On iOS, where Apple's privacy rules limit click-level tracking, Google sometimes adds <code>gbraid</code> or <code>wbraid</code> to the URL instead of a gclid. They still let Google Ads measure conversions, but at an aggregated level rather than per click. If your form, script or CRM only looks for gclid, those visits arrive looking like plain organic traffic, so capture all three.</p>
+
+<h2 id="utm">Step 1: why do UTMs end up twice, and how do I check?</h2>
+<p>Two settings can stack on the same URL, so every ad URL carries its UTM parameters twice with different values. I found it while chasing why Clarity's dashboard showed 5 paid sessions and its API showed 11. Most of that gap was a different date window (the dashboard's "last 3 days" includes today, the API stops at yesterday), but the duplicates were a second, quieter cause.</p>
+<ul><li>An <b>account-level tracking template</b> added by the HubSpot ads integration: <code>utm_source=adwords</code>, <code>utm_medium=ppc</code>, the campaign name, plus HubSpot's own <code>hsa_</code> parameters.</li>
+<li>A <b>campaign-level final URL suffix</b> I had added earlier: <code>utm_source=google</code>, <code>utm_medium=cpc</code>, the campaign ID.</li></ul>
+<p>Each tool picks one of the duplicates its own way, so Clarity, GA4 and the CRM never agreed on source or campaign.</p>
+<figure><img src="../images/blog/gclid-0.png" loading="lazy" alt="Clarity session showing a landing URL with duplicated UTM parameters" width="395"><figcaption>Real screenshot of a paid session in Clarity before the fix: utm_source=google and utm_source=adwords, two mediums, two campaigns, two terms. Domain and account ID changed.</figcaption></figure>
+<p><b>How to check and fix it in Google Ads</b></p>
+<ol><li>Click an ad and copy the full landing URL from the browser bar. If <code>utm_source</code> or <code>utm_campaign</code> appears twice, you have the problem.</li>
+<li>In Google Ads, open <b>Admin › Account settings › Tracking</b> and note the account tracking template and final URL suffix.</li>
+<li>Open each campaign's <b>Settings › Campaign URL options</b> and check its final URL suffix. Repeat at ad group and ad level if you use them: the most specific level wins.</li>
+<li>Keep one source of UTMs. I kept HubSpot's template, because the CRM uses its <code>hsa_</code> parameters to attribute contacts, and cleared the campaign suffixes.</li>
+<li>Leave <b>auto-tagging</b> on (Admin › Account settings). That is what adds the gclid, and GA4 uses it to report paid clicks as google / cpc whatever the UTMs say.</li></ol>
+<figure><img src="../images/blog/gclid-1.png" loading="lazy" alt="Google Ads tracking settings after the fix" width="965"><figcaption>Real screenshot of Google Ads account settings after the fix: one tracking template at account level, final URL suffix empty.</figcaption></figure>
+<p>Changing URL options at campaign level does not send ads back to review.</p>
+
+<h2 id="clarity">Step 2: how do I tag every paid session in Clarity with its click ID?</h2>
+<p>Clarity records the landing URL, gclid included, but you can't easily filter recordings by it. A Clarity <b>custom tag</b> fixes that: a short script reads the click ID and attaches it to the session, so you can search for it later. The script does three things:</p>
+<ol><li>Reads <code>gclid</code> (or <code>gbraid</code> / <code>wbraid</code> for iOS clicks) from the URL.</li>
+<li>On later pages, where the URL no longer has it, reads it from the Google Ads cookie <code>_gcl_aw</code>.</li>
+<li>Waits for Clarity to load, then calls <code>clarity('set', 'gclid', value)</code> and adds a second tag, <code>paid_click = google_ads</code>.</li></ol>
+<pre><code>(function () {
+  function clickId() {
+    var m = location.search.match(/[?&](gclid|gbraid|wbraid)=([^&#]+)/);
+    if (m) { return { k: m[1], v: decodeURIComponent(m[2]) }; }
+    var c = document.cookie.match(/(?:^|; )_gcl_aw=([^;]+)/);
+    if (c) { var p = c[1].split('.'); if (p.length &gt; 2) { return { k: 'gclid', v: p.slice(2).join('.') }; } }
+    return null;
+  }
+  var id = clickId(); if (!id) { return; }
+  var n = 0, t = setInterval(function () {
+    if (typeof window.clarity === 'function') {
+      window.clarity('set', id.k, id.v);
+      window.clarity('set', 'paid_click', 'google_ads');
+      clearInterval(t);
+    } else if (++n &gt; 60) { clearInterval(t); }
+  }, 500);
+})();</code></pre>
+<p><b>How to add it</b></p>
+<ol><li>Best place: Google Tag Manager, as a <b>Custom HTML</b> tag on All Pages, firing after your Clarity tag and under the same consent rules.</li>
+<li>No GTM access? On WordPress, a code-snippets plugin can print it in the footer of public pages. That is what I did; it switches off with one click.</li>
+<li>Test it: open a page with <code>?gclid=TEST</code> in the URL, then check that the script is in the page and that Clarity receives the tag.</li>
+<li>In Clarity, open <b>Recordings › Filters › Custom tags</b> and choose <code>paid_click</code> or a specific <code>gclid</code>.</li></ol>
+<figure><img src="../images/blog/gclid-2.png" loading="lazy" alt="Clarity filters with custom tags" width="1280"><figcaption>Real screenshot from Clarity (project and account names changed). Filters › Custom filters is where the paid_click and gclid tags show up. Right after the snippet went live it was still empty, because no paid click had landed yet.</figcaption></figure>
+<p>One catch: Clarity may not load for you while you are logged in to your site as an admin, so test from a private window, and confirm the tag on a real ad visit.</p>
+
+<h2 id="offline">Step 3: how does the click ID get back to Google Ads?</h2>
+<p>HubSpot already stores the gclid automatically, in a contact property called <b>Google Click ID</b>, together with the campaign and keyword of the visit. So why did none of the recent campaigns have one? Because the CRM only stores it on a <b>contact</b>, and a visitor only becomes a contact by submitting a form. An anonymous visitor who reads two pages and leaves keeps their gclid in Google Ads, GA4 and Clarity, but the CRM has no record to attach it to. In my case no paid visitor had filled in a form for months, so the newest click ID in the CRM was old.</p>
+<figure><img src="../images/blog/gclid-3.png" loading="lazy" alt="Test contact in the CRM with the Google Click ID stored" width="598"><figcaption>Real screenshot of a test contact in the CRM: the Google Click ID is stored on the record, so it can be sent back to Google Ads later.</figcaption></figure>
+<figure><img src="../images/blog/gclid-4.png" loading="lazy" alt="CRM property settings showing Google Click ID" width="1280"><figcaption>Real screenshot from the CRM's property settings (account name changed). Google Click ID is a built-in, single-line text property: if it is empty on recent contacts, the click ID is not reaching the form.</figcaption></figure>
+<p>That is exactly why Step 2 matters: Clarity holds the story of the visitors who never convert. And for the ones who do, the gclid can travel back to Google Ads.</p>
+<p><b>How to set up offline conversions</b></p>
+<ol><li>In Google Ads, go to <b>Goals › Conversions › New conversion action › Import › CRMs, files or other data sources › Track conversions from clicks</b>.</li>
+<li>Create one action per stage that matters. I made two: <i>Qualified lead</i> and <i>Deal created</i>.</li>
+<li>Set them as <b>secondary</b> at first, so they are reported but don't steer bidding until there is enough data.</li>
+<li>Each week, list the CRM contacts with a Google Click ID that reached one of those stages, and upload them with the click ID, the date of the stage and, for deals, the value.</li>
+<li>Give each upload an order ID (for example <code>deal-&lt;deal id&gt;</code>) so the same conversion is never counted twice.</li></ol>
+<figure><img src="../images/blog/gclid-5.png" loading="lazy" alt="Google Ads conversion actions set as secondary" width="1208"><figcaption>Real screenshot from Google Ads: the two offline import actions, set as secondary with a 90-day window, still awaiting their first upload.</figcaption></figure>
+<p>I set the weekly step up as a scheduled AI task that only <i>prepares</i> the list and waits for a human "go" before anything is uploaded. Two limits to know: Google only accepts clicks up to 90 days old, and in the UK and EU each upload needs the user-consent fields set.</p>
+
+<h2 id="learned">What did I learn?</h2>
+<ul><li><b>Small numbers need individual stories.</b> With a dozen paid sessions a week, one recording tells you more than any average.</li>
+<li><b>Look at the search terms before blaming the page.</b> My industry pages showed 10% scroll and 6 seconds of attention. The pages weren't the problem: the ads were bringing in people looking to <i>buy</i> fakes. Once those terms were excluded, the bad sessions stopped.</li>
+<li><b>Check what your tools are counting.</b> Two dashboards disagreed because one included today and one didn't. Know the date window before you compare.</li>
+<li><b>Duplicated tracking is silent.</b> Nothing errors; reports just never match. Look at a real landing URL once in a while.</li>
+<li><b>The CRM only sees converters.</b> Anything you want to learn from the people who leave has to be captured on the site.</li></ul>
+<h3>Checklist</h3>
+<ul class="check"><li>☐ Auto-tagging on in Google Ads</li><li>☐ One set of UTMs per ad URL (account, campaign, ad group and ad levels checked)</li><li>☐ Clarity custom tag with the gclid on every paid session</li><li>☐ CRM storing the click ID on new contacts</li><li>☐ Offline conversion actions created, secondary to start</li><li>☐ A weekly routine to upload qualified leads and deals, within 90 days of the click</li></ul>
+
+</div>
+
+<div class="amt-sec">
+ <h2 id="faq">Frequently asked questions</h2>
+ <div class="faq">
+  <details>
+   <summary>What is a gclid?</summary>
+   <p>The gclid (Google Click Identifier) is a code Google Ads adds to the landing page URL when someone clicks an ad and auto-tagging is on. Each click gets its own gclid, which links that visit to the campaign, ad group, keyword and ad. You can store it with a lead and later tell Google Ads which clicks turned into customers.</p>
+  </details>
+  <details>
+   <summary>Is the gclid the same as UTM parameters?</summary>
+   <p>No. UTM parameters are labels you write yourself, and every click on the same ad carries the same ones. The gclid is created by Google for each single click. UTMs are useful for reporting in analytics and the CRM; the gclid is what Google Ads needs to match an offline sale back to the exact click.</p>
+  </details>
+  <details>
+   <summary>What are gbraid and wbraid?</summary>
+   <p>They are click identifiers Google Ads uses for some iOS traffic, where Apple limits tracking of individual users. They support conversion measurement at an aggregated level instead of per click. Treat them like a gclid: capture them on your site and store them with the lead, otherwise those paid visits look like organic ones.</p>
+  </details>
+  <details>
+   <summary>Why isn't my CRM saving the Google Click ID?</summary>
+   <p>The most common causes are auto-tagging switched off, a redirect or form that drops URL parameters, the CRM tracking code not running before the form is sent (often because cookies were declined), or the lead arriving through a channel with no click at all, such as an imported list or a phone call. Check a recent paid click end to end before blaming the CRM.</p>
+  </details>
+  <details>
+   <summary>Should I use offline conversion import or enhanced conversions for leads?</summary>
+   <p>Offline conversion import matches uploads to the gclid, so it needs the click ID saved with each lead. Enhanced conversions for leads matches on hashed email or phone number collected by the form, so it can still work when the gclid is missing. The two can run side by side: if you capture both, keep the gclid anyway, because it is also what links a lead to its session recordings.</p>
+  </details>
+  <details>
+   <summary>How long can I wait before uploading an offline conversion?</summary>
+   <p>Google Ads accepts offline conversions for clicks up to 90 days old, and the conversion action's click-through window must be long enough to include them. With long B2B sales cycles, upload qualified leads as soon as they qualify and deals as soon as they are created, rather than waiting for the contract to be signed.</p>
+  </details>
+ </div>
+</div>
+<div class="share" role="group" aria-label="Share this article">
+ <span class="share-label">Share this article</span>
+ <a class="sh sh-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fveronicapasqualin.github.io%2Fblog%2Ffollowing-one-ad-click-from-search-to-sale.html" target="_blank" rel="noopener" aria-label="Share on LinkedIn" title="Share on LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" ><path fill="#fff" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452z"/></svg></a>
+ <a class="sh sh-x" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fveronicapasqualin.github.io%2Fblog%2Ffollowing-one-ad-click-from-search-to-sale.html&amp;text=Following%20one%20ad%20click%20from%20search%20to%20sale%3A%20gclid%2C%20Clarity%20and%20HubSpot" target="_blank" rel="noopener" aria-label="Share on X" title="Share on X"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" ><path fill="#fff" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
+ <a class="sh sh-wa" href="https://wa.me/?text=Following%20one%20ad%20click%20from%20search%20to%20sale%3A%20gclid%2C%20Clarity%20and%20HubSpot%20https%3A%2F%2Fveronicapasqualin.github.io%2Fblog%2Ffollowing-one-ad-click-from-search-to-sale.html" target="_blank" rel="noopener" aria-label="Share on WhatsApp" title="Share on WhatsApp"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" ><path fill="#fff" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+ <a class="sh sh-em" href="mailto:?subject=Following%20one%20ad%20click%20from%20search%20to%20sale%3A%20gclid%2C%20Clarity%20and%20HubSpot&amp;body=https%3A%2F%2Fveronicapasqualin.github.io%2Fblog%2Ffollowing-one-ad-click-from-search-to-sale.html" target="_blank" rel="noopener" aria-label="Share by email" title="Share by email"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" ><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></g></svg></a>
+ <span class="copy-wrap"><button type="button" class="sh sh-cp copy-link" data-url="https://veronicapasqualin.github.io/blog/following-one-ad-click-from-search-to-sale.html" aria-label="Copy link" title="Copy link"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" ><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></g></svg></button><span class="tip" role="status" aria-live="polite"></span></span>
+</div>
+<div class="talk">
+ <h2 id="talk">Let's talk</h2>
+ <p>Have a thought, a question or a different experience? I'd love to hear it. Leave a comment on LinkedIn or send me a message there.</p>
+ <a class="project-link" href="https://www.linkedin.com/in/veronica-pasqualin/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452z"/></svg><span>Talk to me on LinkedIn →</span></a>
+</div>
+</main>
+
+<footer>
+  <p>Veronica Pasqualin · International Digital Marketing Manager (PPC, SEO, GEO) · MSc Artificial Intelligence, University of Bath</p>
+</footer>
+<script>
+document.querySelectorAll('.copy-link').forEach(function(b){b.addEventListener('click',function(){var u=b.dataset.url,tip=b.parentNode.querySelector('.tip');function done(){if(tip){tip.textContent='Link copied';tip.classList.add('on');setTimeout(function(){tip.classList.remove('on')},2000)}}function fb(){var i=document.createElement('input');i.value=u;i.setAttribute('readonly','');i.style.position='absolute';i.style.left='-9999px';document.body.appendChild(i);i.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(i)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,fb)}else{fb()}})});
+</script>
+</body>
+</html>
